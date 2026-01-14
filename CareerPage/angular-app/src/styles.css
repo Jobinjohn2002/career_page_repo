@@ -1,0 +1,50 @@
+/* You can add global styles to this file, and also import other style files */
+@font-face {
+    font-family: 'Plantin MT Pro';
+    src: url('/assets/fonts/Plantin-MT-Pro-Regular.woff2') format('woff2'),
+         url('/assets/fonts/Plantin-MT-Pro-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Plantin MT Pro';
+    src: url('/assets/fonts/Plantin-MT-Pro-Semibold.woff2') format('woff2'),
+         url('/assets/fonts/Plantin-MT-Pro-Semibold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+}
+
+
+:root {
+    --primary-blue: #144165;
+    --accent-yellow: #F7D870;
+    --background-color: #FAF7F0;
+    --text-dark: #111C34;
+    --text-gray: #8A8A8A;
+    --text-light-gray: #AEAEAE;
+    --placeholder-gray: #CACACA;
+    --border-gray: #B0B0B0;
+    --border-light-gray: #E1E1E1;
+    --white: #FFFFFF;
+    --red-error: #CA0000;
+    --light-blue-bg: #C6DCE7;
+    --card-bg: #FBFCFC;
+}
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-dark);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plantin MT Pro', serif;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+}

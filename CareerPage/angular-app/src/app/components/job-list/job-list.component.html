@@ -1,0 +1,82 @@
+<main class="career-page">
+    <div class="hero">
+        <h1 class="hero-title">Jobs Listing</h1>
+    </div>
+
+    <div class="container">
+        <div class="search-section">
+            <p class="search-intro">Start your job search here</p>
+            <h2 class="search-heading">Use this form to perform another job search</h2>
+            <div class="search-form-container">
+                <div class="search-input-group">
+                    <label for="find-jobs">Find Jobs</label>
+                    <input id="find-jobs" type="text" placeholder="Job title, skill, keyword">
+                </div>
+                <div class="search-input-group">
+                    <label for="near-location">Near Location</label>
+                    <input id="near-location" type="text" placeholder="City, state, country">
+                </div>
+                <button class="search-button">
+                    <img src="assets/icons/search.svg" alt="Search">
+                </button>
+            </div>
+        </div>
+
+        <p class="intro-text">
+            Here are our current job openings based on your search criteria. Please click on the job title for more information or to apply. If you do not see a position of interest, please use the form below to refine your search.
+        </p>
+
+        <div class="job-list-container">
+            <div class="filters-header">
+                <span class="job-count">229 Open Jobs</span>
+                <div class="filters">
+                    <button class="filter-btn">Locations <img src="assets/icons/arrow_drop_down.svg" alt=""></button>
+                    <button class="filter-btn">Job Functions <img src="assets/icons/arrow_drop_down.svg" alt=""></button>
+                    <button class="filter-btn">Posting Dates <span class="filter-count">1</span> <img src="assets/icons/arrow_drop_down_dark.svg" alt=""></button>
+                </div>
+                <button class="clear-filters">CLEAR FILTERS</button>
+            </div>
+
+            <div class="list-controls">
+                <div class="sort-control">
+                    <span>Posting Date</span>
+                    <img src="assets/icons/swap_vert.svg" alt="Sort">
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn active"><img src="assets/icons/format_list_bulleted.svg" alt="List view"></button>
+                    <button class="view-btn"><img src="assets/icons/distance.svg" alt="Map view"></button>
+                </div>
+            </div>
+
+            <div *ngIf="isLoading" class="loading-indicator">Loading jobs...</div>
+            <div *ngIf="error" class="error-message">{{ error }}</div>
+
+            <div class="job-list" *ngIf="!isLoading && !error">
+                <div class="job-card" *ngFor="let job of (jobs$ | async)">
+                    <div class="job-card-main">
+                        <h3 class="job-title">{{ job.title }}</h3>
+                        <div class="job-details">
+                            <span class="job-location">{{ job.location }}</span>
+                            <span class="job-posting-date">
+                                <span class="dot"></span> POSTING DATE {{ job.postingDate | date: 'MM/dd/yyyy' }}
+                            </span>
+                            <div class="job-apply-tag">
+                                <img src="assets/icons/schedule.svg" alt="">
+                                <span>BE THE FIRST TO APPLY</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="job-card-actions">
+                        <button class="star-btn"><img src="assets/icons/star.svg" alt="Save job"></button>
+                        <button class="arrow-btn"><img src="assets/icons/arrow_circle_right.svg" alt="View job"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="talent-community">
+            <h3>Join our Talent Community</h3>
+            <button class="join-btn">CLICK TO JOIN <img src="assets/icons/arrow_right_alt.svg" alt=""></button>
+        </div>
+    </div>
+</main>
